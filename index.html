@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FateApp - Your Fortune Teller</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wizard">🧙‍♀️</div>
+    <div class="wizard">✨</div>
+    <div class="wizard">🔮</div>
+    <div class="wizard">🧙‍♂️</div>
+    <div class="wizard">⭐</div>
+    <div class="wizard">🧙</div>
+    <div class="wizard">🌙</div>
+    <div class="wizard">🧙‍♀️</div>
+    <div class="wizard">💫</div>
+    <div class="wizard">🧙‍♂️</div>
+    
+    <div class="magic-cat">
+        <div class="wizard-hat">🎩</div>
+        <div class="cat-face" id="cat-face">😺</div>
+    </div>
+    
+    <div class="magic-wizard">
+        🧙‍♂️
+    </div>
+    
+    <div class="cursor-glow" id="cursor-glow"></div>
+    
+    <div class="container">
+        <h1>🔮 FateApp</h1>
+        <p class="subtitle">Discover your fortune</p>
+        
+        <div class="button-group">
+            <button onclick="selectPeriod('day')" class="btn btn-day">Today</button>
+            <button onclick="selectPeriod('week')" class="btn btn-week">This Week</button>
+            <button onclick="selectPeriod('year')" class="btn btn-year">This Year</button>
+            <button onclick="selectPeriod('years')" class="btn btn-years">Next Years</button>
+        </div>
+        
+        <div id="crystal-ball" class="crystal-ball-container hidden">
+            <div class="crystal-ball">
+                <div class="crystal-glow"></div>
+                <div class="crystal-inner">🔮</div>
+            </div>
+            <p class="crystal-text">Gazing into the future...</p>
+        </div>
+        
+        <div id="cards-container" class="cards-container hidden">
+            <div class="card" onclick="selectCard(1)"><span id="card-icon-1"></span></div>
+            <div class="card" onclick="selectCard(2)"><span id="card-icon-2"></span></div>
+            <div class="card" onclick="selectCard(3)"><span id="card-icon-3"></span></div>
+        </div>
+        
+        <div id="star-curtain" class="star-curtain hidden"></div>
+        
+        <div id="fortune-display" class="fortune-box hidden">
+            <div class="fortune-category work">
+                <div class="category-title">💼 Work</div>
+                <div class="category-text" id="work-fortune"></div>
+            </div>
+            <div class="fortune-category love">
+                <div class="category-title">❤️ Love Life</div>
+                <div class="category-text" id="love-fortune"></div>
+            </div>
+            <div class="fortune-category general">
+                <div class="category-title">✨ General</div>
+                <div class="category-text" id="general-fortune"></div>
+            </div>
+            <div class="fortune-category advice">
+                <div class="category-title">⚠️ Advice</div>
+                <div class="category-text" id="advice-fortune"></div>
+            </div>
+            <button onclick="showExtraFun()" class="extra-fun-btn">✨ Extra Fun Challenge</button>
+            <button onclick="showYesNoAdvice()" class="yesno-btn">🤔 Yes/No Advice</button>
+            <button onclick="reset()" class="reset-btn">Try Again</button>
+        </div>
+        
+        <div id="extra-fun-input" class="extra-fun-section hidden">
+            <h3>🎲 Choose Your Magic Number</h3>
+            <p>Pick a number from 0 to 10 for a fun mini challenge!</p>
+            <input type="number" id="magic-number" min="0" max="10" placeholder="0-10">
+            <button onclick="generateChallenge()" class="challenge-btn">Reveal Challenge</button>
+        </div>
+        
+        <div id="challenge-result" class="challenge-result hidden">
+            <div class="challenge-number">Your Number: <span id="chosen-number"></span></div>
+            <div class="challenge-title">🎯 Your Mini Experiment</div>
+            <div class="challenge-text" id="challenge-text"></div>
+            <button onclick="backToFortune()" class="back-btn">Back to Fortune</button>
+        </div>
+        
+        <div id="yesno-input" class="yesno-section hidden">
+            <h3>🤔 Ask for Yes/No Advice</h3>
+            <p>Type your question and receive magical guidance!</p>
+            <input type="text" id="yesno-question" placeholder="Should I...?">
+            <button onclick="getYesNoAnswer()" class="yesno-submit-btn">✨ Reveal Answer</button>
+        </div>
+        
+        <div id="yesno-result" class="yesno-result hidden">
+            <div class="yesno-question-display">Your Question:</div>
+            <div class="yesno-question-text" id="user-question"></div>
+            <div class="yesno-answer" id="yesno-answer"></div>
+            <button onclick="backToFortuneFromYesNo()" class="back-btn">Back to Fortune</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
